@@ -7,9 +7,9 @@
 # sets of values appear below; uncomment one of them and change the
 # directories appropriately.
 
-GLKINCLUDEDIR = ../cheapglk
-GLKLIBDIR = ../cheapglk
-GLKMAKEFILE = Make.cheapglk
+#GLKINCLUDEDIR = ../cheapglk
+#GLKLIBDIR = ../cheapglk
+#GLKMAKEFILE = Make.cheapglk
 
 #GLKINCLUDEDIR = ../glkterm
 #GLKLIBDIR = ../glkterm
@@ -19,9 +19,9 @@ GLKMAKEFILE = Make.cheapglk
 #GLKLIBDIR = ../xglk
 #GLKMAKEFILE = Make.xglk
 
-#GLKINCLUDEDIR = ../remglk
-#GLKLIBDIR = ../remglk
-#GLKMAKEFILE = Make.remglk
+GLKINCLUDEDIR ?= ../remglk
+GLKLIBDIR ?= ../remglk
+GLKMAKEFILE ?= Make.remglk
 
 #GLKINCLUDEDIR = ../gtkglk/src
 #GLKLIBDIR = ../gtkglk
@@ -38,10 +38,9 @@ GLKMAKEFILE = Make.cheapglk
 # (MacOS always uses ARC4, in case you were wondering.)
 
 # Pick a C compiler.
-CC = cc
-#CC = gcc
+CC ?= cc
 
-OPTIONS = -g -Wall -Wmissing-prototypes -Wno-unused -DOS_MAC
+OPTIONS = -g -Wall -Wmissing-prototypes -Wno-unused $(OSFLAG)
 
 # Locate the libxml2 library. You only need these lines if you are using
 # the VM_DEBUGGER option. If so, uncomment these and set appropriately.

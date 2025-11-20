@@ -1,0 +1,3 @@
+[submodule "terps/remglk"]
+	path = terps/remglk
+	url = https://github.com/WalterBarrett/remglk
