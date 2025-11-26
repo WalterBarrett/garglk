@@ -10,3 +10,6 @@
 .clangd/
 compile_commands.json
 terps/*/*.exe
+terps/frankendrift/
+terps/terps.sln
+terps/.vscode/settings.json
