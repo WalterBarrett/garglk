@@ -181,9 +181,11 @@ int vm_run_image(const vm_run_image_params *params)
         /* let the client prepare for execution */
         params->clientifc->pre_exec(VMGLOB_ADDR);
 
+#ifdef DETERMINISTIC
         /* if desired, seed the random number generator */
         if (params->seed_rand)
             CVmBifTADS::randomize(vmg_ 0);
+#endif
 
 #ifdef TADSNET
         /* 
