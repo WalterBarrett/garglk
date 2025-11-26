@@ -2,7 +2,7 @@ PLATFORM_CPP_DEFINES ?=
 SRCS=	blorb.cpp branch.cpp dict.cpp glkautosave.cpp glkstart.cpp iff.cpp io.cpp mathop.cpp memory.cpp meta.cpp objects.cpp options.cpp osdep.cpp patches.cpp process.cpp random.cpp screen.cpp sound.cpp stack.cpp stash.cpp unicode.cpp util.cpp zoom.cpp zterp.cpp
 OBJS=	$(SRCS:%.cpp=%.o)
 
-CXXFLAGS=	-g $(PLATFORM_CPP_DEFINES)
+CXXFLAGS=	-g $(PLATFORM_CPP_DEFINES) $(EXTRA_DEFINES)
 
 include config.mk
 include compiler.mk

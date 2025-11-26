@@ -31,6 +31,8 @@ else
     GLULXE_OSFLAG := -DOS_UNIX
 endif
 
+EXTRA_DEFINES ?= -DDETERMINISTIC
+
 SUBDIRS = remglk glulxe bocfel
 .PHONY: all $(SUBDIRS) clean remglk_makeinclude remglk_clean glulxe_clean bocfel_clean
 all: $(SUBDIRS)
@@ -48,6 +50,6 @@ bocfel_clean:
 remglk:
 	$(MAKE) -C remglk
 glulxe: remglk
-	$(MAKE) -C glulxe OSFLAG=$(GLULXE_OSFLAG)
+	$(MAKE) -C glulxe OSFLAG=$(GLULXE_OSFLAG) EXTRA_DEFINES=$(EXTRA_DEFINES)
 bocfel: remglk
-	$(MAKE) -C bocfel PLATFORM=$(BOCFEL_PLATFORM) PLATFORM_CPP_DEFINES=$(PLATFORM_CPP_DEFINES)
+	$(MAKE) -C bocfel PLATFORM=$(BOCFEL_PLATFORM) PLATFORM_CPP_DEFINES=$(PLATFORM_CPP_DEFINES) EXTRA_DEFINES=$(EXTRA_DEFINES)

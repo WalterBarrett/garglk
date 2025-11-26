@@ -230,11 +230,14 @@ static int rand_use_native = TRUE;
 */
 void glulx_setrandom(glui32 seed)
 {
+#ifndef DETERMINISTIC
     if (seed == 0) {
         rand_use_native = TRUE;
         RAND_SET_SEED();
     }
-    else {
+    else
+#endif
+    {
         rand_use_native = FALSE;
         xo_seed_random(seed);
     }

@@ -112,6 +112,7 @@ static uint32_t zterp_rand()
 // provided value.
 static void seed_random(uint32_t seed)
 {
+#ifndef DETERMINISTIC
     if (seed == 0) {
         mode = Mode::Random;
 
@@ -129,7 +130,9 @@ static void seed_random(uint32_t seed)
         } else {
             xorshift32.srand(*options.random_seed);
         }
-    } else {
+    } else
+#endif
+    {
         mode = Mode::Predictable;
 
         xorshift32.srand(seed);

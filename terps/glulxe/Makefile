@@ -40,7 +40,7 @@ GLKMAKEFILE ?= Make.remglk
 # Pick a C compiler.
 CC ?= cc
 
-OPTIONS = -g -Wall -Wmissing-prototypes -Wno-unused $(OSFLAG)
+OPTIONS = -g -Wall -Wmissing-prototypes -Wno-unused $(OSFLAG) $(EXTRA_DEFINES)
 
 # Locate the libxml2 library. You only need these lines if you are using
 # the VM_DEBUGGER option. If so, uncomment these and set appropriately.
