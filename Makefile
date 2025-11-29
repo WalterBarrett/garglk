@@ -1,0 +1,10 @@
+TOPLEVEL_GOALS := default
+LOWERLEVEL_GOALS := $(filter-out $(TOPLEVEL_GOALS),$(MAKECMDGOALS))
+
+.PHONY: $(TOPLEVEL_GOALS) $(LOWERLEVEL_GOALS)
+
+default:
+	$(MAKE) -C terps
+
+$(LOWERLEVEL_GOALS):
+	$(MAKE) -C terps $@
